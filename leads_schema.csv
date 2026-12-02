@@ -1,1 +1,9 @@
-company_name,city,state,project_type,unit_count,contact_role,source_url,lead_score
+company_name,city,state,project_type,unit_count,contact_role,source_url
+Sunbelt Multifamily Builders,Austin,TX,Multifamily,280,VP of Construction,https://example.com
+Sonoran Ridge Development,Phoenix,AZ,Apartments,340,Director of Preconstruction,https://example.com
+Cumberland Urban Living,Nashville,TN,Student Housing,215,Vice President of Development,https://example.com
+Lone Star Mixed-Use Partners,Dallas,TX,Mixed-Use,160,Senior Project Manager,https://example.com
+Camelback Senior Communities,Scottsdale,AZ,Senior Living,115,Director of Purchasing,https://example.com
+Volunteer State Builders,Knoxville,TN,Multifamily,85,Estimator,https://example.com
+Brazos Valley Lofts,Waco,TX,Apartments,42,General Inquiry,https://example.com
+Emerald Coast Retail Group,Destin,FL,Commercial Retail,150,VP of Operations,https://example.com
