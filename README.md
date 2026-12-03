@@ -14,6 +14,6 @@ Build an automated data pipeline that does three things:
 Python, CSV/SQLite, HTTP/API ingestion, and deterministic lead-scoring rules
 
 ## Roadmap
-- [ ] V1 = the CSV schema and deterministic lead-scoring script.
+- [x] V1 = the CSV schema and deterministic lead-scoring script.
 - [ ] V2 = the automated public data/permit ingestion.
 - [ ] V3 = the tailored outreach brief generator.
