@@ -13,7 +13,7 @@ def score_lead(row: dict) -> tuple[int, str]:
       pass
 
   # Project fit
-  project_type = row.get("project_type", "").strip().upper()
+  project_type = row.get("project_type", "").strip().title()
   match project_type:
     case "Multifamily" | "Apartments" | "Student Housing":
       score += 30
@@ -61,16 +61,30 @@ def load_and_score(input_path: str) -> list[dict]:
       row["lead_score"] = score
       row["tier"] = tier
       leads.append(row)
-    return sorted(leads, key=lambda r: r["lead_score"], reverse=True)
+  return sorted(leads, key=lambda r: r["lead_score"], reverse=True)
 
 # Writes all scored, ranked leads to qualified_leads.csv
 def export_qualified(leads: list[dict], output_path: str):
-  ...
+  if not leads: return
+  fieldnames = list(leads[0].keys())
+  with open(output_path, mode="w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=fieldnames)
+    writer.writeheader()
+    writer.writerows(leads)
+    
 
 # Prints a clean terminal breakdown showing total leads processed, count per tier, and the Top 3 leads to contact first
 def print_summary(leads: list[dict]):
-  ...
+  print("Total leads processed:", len(leads))
+  print("Tier 1 (Priority):", sum(1 for l in leads if l["tier"] == "TIER 1 - PRIORITY"))
+  print("Tier 2 (Qualified):", sum(1 for l in leads if l["tier"] == "TIER 2 - QUALIFIED"))
+  print("Tier 3 (Low Fit):", sum(1 for l in leads if l["tier"] == "TIER 3 - LOW FIT"))
+  print("\nTop 3 Priority Leads:")
+  for i, lead in enumerate(leads[:3], start=1):
+    print(f"{i}. {lead['company_name']} ({lead['city']}, {lead['state']}) - Score: {lead['lead_score']} [{lead['tier']}]")
 
 
 if __name__ == "__main__":
-  ...
+  leads = load_and_score("sample_leads.csv")
+  export_qualified(leads, "qualified_leads.csv")
+  print_summary(leads)
