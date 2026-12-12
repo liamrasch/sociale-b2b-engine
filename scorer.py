@@ -1,4 +1,30 @@
 import csv
+import os
+
+
+def load_dotenv() -> None:
+  """Load simple KEY=value entries from .env without overriding existing variables."""
+  env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+  if not os.path.isfile(env_path):
+    return
+  
+  with open(env_path, mode="r", encoding="utf-8") as env_file:
+    for line in env_file:
+      line = line.strip()
+      if not line or line.startswith("#") or "=" not in line:
+        continue
+      key, value = line.split("=", 1)
+      key = key.strip()
+      value = value.strip().strip('"').strip("'")
+      if key:
+        os.environ.setdefault(key, value)
+
+
+load_dotenv()
+
+database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    raise RuntimeError("DATABASE_URL is not set")
 
 # Computes a 0-100 score and assigns a priority tier
 def score_lead(row: dict) -> tuple[int, str]:
@@ -85,6 +111,6 @@ def print_summary(leads: list[dict]):
 
 
 if __name__ == "__main__":
-  leads = load_and_score("sample_leads.csv")
+  leads = load_and_score("leads_schema.csv")
   export_qualified(leads, "qualified_leads.csv")
   print_summary(leads)
