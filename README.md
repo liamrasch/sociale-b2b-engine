@@ -59,4 +59,3 @@ Current max score is **85** (pending `contact_role` column addition).
 - [x] **V1**: Hardened CSV ingestion pipeline (`ingest.py`) with normalized deduplication and RLS-locked Supabase PostgreSQL (`public.leads`)
 - [x] **V2**: Read-only Supabase scoring engine (`scorer.py`) with `NULL`-safe guards and ranked terminal table output
 - [ ] **V3**: Real Sociale lead ingestion, `contact_role` schema addition, and `pytest` unit test suite
-```
