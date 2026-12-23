@@ -2,3 +2,10 @@
 .env.*
 __pycache__/
 *.pyc
+
+# Local environment & real data
+.venv/
+.vscode/
+.DS_Store
+real_leads.csv
+edge_test.csv
